@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --glass-bg: rgba(17, 25, 40, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.125);
+  --accent-primary: #00d2ff;
+  --accent-secondary: #3a7bd5;
+}
+
+body {
+  @apply bg-[#050505] text-white selection:bg-cyan-500/30;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(0, 210, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(58, 123, 213, 0.1) 0%, transparent 50%);
+  min-height: 100vh;
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-2xl;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .glass-sidebar {
+    @apply backdrop-blur-2xl bg-black/40 border-r border-white/10;
+  }
+
+  .accent-gradient {
+    @apply bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)];
+  }
+
+  .btn-primary {
+    @apply accent-gradient px-6 py-2 rounded-xl font-medium transition-all hover:scale-105 active:scale-95 shadow-lg shadow-cyan-500/20;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 cursor-pointer text-gray-400 hover:text-white;
+  }
+
+  .nav-item-active {
+    @apply bg-white/10 text-white border border-white/10 shadow-xl;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-all;
+}
